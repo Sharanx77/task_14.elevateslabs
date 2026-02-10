@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate University | Portal Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="branding-side">
+            <div class="overlay"></div>
+            <div class="content">
+                <h1>Elevate University</h1>
+                <p>Empowering the next generation of innovators and leaders.</p>
+            </div>
+        </div>
+
+        <div class="form-side">
+            <div class="form-container">
+                <div id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Please enter your student credentials</p>
+                    <form id="authLoginForm">
+                        <div class="input-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="loginEmail" placeholder="student@univ.edu" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="loginPass" placeholder="••••••••" required>
+                            <div class="show-password-container">
+                                <input type="checkbox" id="toggleLoginPass" onclick="toggleVisibility('loginPass')"> 
+                                <label for="toggleLoginPass">Show Password</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Sign In</button>
+                    </form>
+                    <p class="toggle-text">New student? <a href="#" onclick="toggleForms()">Create an account</a></p>
+                </div>
+
+                <div id="regForm" class="hidden">
+                    <h2>Register Account</h2>
+                    <p class="subtitle">Join our academic community today</p>
+                    <form id="authRegForm">
+                        <div class="input-group">
+                            <label><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="regName" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="regEmail" placeholder="student@univ.edu" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="regPass" placeholder="Min. 8 characters" required>
+                            <small class="password-hint">Must be at least 8 characters.</small>
+                            <div class="show-password-container">
+                                <input type="checkbox" id="toggleRegPass" onclick="toggleVisibility('regPass')"> 
+                                <label for="toggleRegPass">Show Password</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                    <p class="toggle-text">Already have an account? <a href="#" onclick="toggleForms()">Sign In</a></p>
+                </div>
+
+                <div id="protectedPage" class="hidden">
+                    <h2>Student Dashboard</h2>
+                    <div class="user-card">
+                        <p><strong>Welcome,</strong> <span id="userNameDisplay"></span>!</p>
+                        <p>Status: <span class="badge">Authenticated</span></p>
+                    </div>
+                    <button onclick="handleLogout()" class="btn-secondary">Logout</button>
+                </div>
+
+                <div id="message" class="message"></div>
+                <p class="disclaimer">Note: This is a frontend-only authentication demo.</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
